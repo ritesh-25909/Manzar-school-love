@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Friendship Day</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a1a40, #2d2d75);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    h1 {
+      font-size: 4rem;
+      text-align: center;
+      z-index: 10;
+      text-shadow: 0 0 10px #fff;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Happy Friendship Day</h1>
+
+  <canvas id="confetti"></canvas>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script>
+    const canvas = document.getElementById('confetti');
+    const myConfetti = confetti.create(canvas, { resize: true, useWorker: true });
+
+    function shootConfetti() {
+      myConfetti({
+        particleCount: 200,
+        spread: 120,
+        origin: { y: 0.6 },
+        shapes: ['circle', 'square'],
+        colors: ['#ff69b4', '#ffd700', '#00ffff', '#adff2f', '#ff4500']
+      });
+    }
+
+    // Initial burst
+    shootConfetti();
+
+    // Random bursts every few seconds
+    setInterval(shootConfetti, 3000);
+  </script>
+</body>
+</html>
